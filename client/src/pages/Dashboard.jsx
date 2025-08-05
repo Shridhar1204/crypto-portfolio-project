@@ -16,14 +16,20 @@ const Dashboard = () => {
     try {
       const token = localStorage.getItem("token");
 
-      const holdingResponse = await axios.get("http://localhost:8080/holdings/get", {
-        headers: { Authorization: token },
-      });
+      const holdingResponse = await axios.get(
+        "http://localhost:8080/holdings/get",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       setHoldings(holdingResponse.data.holdings);
 
-      const statsResponse = await axios.get("http://localhost:8080/holdings/stats", {
-        headers: { Authorization: token },
-      });
+      const statsResponse = await axios.get(
+        "http://localhost:8080/holdings/stats",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       setStats({
         totalValue: statsResponse.data.totalCurrentValue,
         profitLoss: statsResponse.data.totalProfitLoss,
@@ -59,7 +65,7 @@ const Dashboard = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(`http://localhost:8080/holdings/${id}`, {
-        headers: { Authorization: token },
+        headers: { Authorization: `Bearer ${token}` },
       });
       setHoldings((prev) => prev.filter((h) => h._id !== id));
     } catch (err) {
@@ -79,7 +85,7 @@ const Dashboard = () => {
       const res = await axios.put(
         `http://localhost:8080/holdings/${id}`,
         { quantity: newQuantity },
-        { headers: { Authorization: token } }
+        { headers: { Authorization: `Bearer ${token}` } }
       );
 
       if (res.data.success) {
@@ -131,15 +137,21 @@ const Dashboard = () => {
         <section className="grid sm:grid-cols-3 gap-6">
           <div className="bg-gray-800 p-6 rounded-xl shadow text-center">
             <p className="text-lg text-gray-400">Total Value</p>
-            <p className="text-3xl font-bold text-green-400">${stats.totalValue}</p>
+            <p className="text-3xl font-bold text-green-400">
+              ${stats.totalValue}
+            </p>
           </div>
           <div className="bg-gray-800 p-6 rounded-xl shadow text-center">
             <p className="text-lg text-gray-400">Profit / Loss</p>
-            <p className="text-3xl font-bold text-yellow-400">${stats.profitLoss}</p>
+            <p className="text-3xl font-bold text-yellow-400">
+              ${stats.profitLoss}
+            </p>
           </div>
           <div className="bg-gray-800 p-6 rounded-xl shadow text-center">
             <p className="text-lg text-gray-400">Total Holdings</p>
-            <p className="text-3xl font-bold text-blue-400">{stats.totalHoldings}</p>
+            <p className="text-3xl font-bold text-blue-400">
+              {stats.totalHoldings}
+            </p>
           </div>
         </section>
 
@@ -222,7 +234,7 @@ const AddHoldingForm = ({ onAdd }) => {
           buyPrice,
         },
         {
-          headers: { Authorization: token },
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
       onAdd(response.data);
@@ -235,7 +247,10 @@ const AddHoldingForm = ({ onAdd }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-gray-800 p-6 rounded-xl shadow space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-gray-800 p-6 rounded-xl shadow space-y-4"
+    >
       <h2 className="text-xl font-semibold text-white">Add Holding</h2>
       <div className="grid sm:grid-cols-3 gap-4">
         <input

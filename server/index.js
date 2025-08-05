@@ -12,6 +12,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
+app.use(cors({
+  origin: "https://crypto-portfolio.vercel.app",
+  credentials: true
+}));
+
 
 app.use('/auth', AuthRouter);
 app.use('/holdings', HoldingRouter);
