@@ -1,14 +1,17 @@
 const jwt = require("jsonwebtoken");
 
-const ensureAuthenticated = (req, res ,next) => {
+const ensureAuthenticated = (req, res, next) => {
   const auth = req.headers["authorization"];
-  if (!auth) {
+  if (!auth || !auth.startsWith("Bearer ")) {
     return res.status(401).json({
       message: "Unauthorized, JWT token is required",
     });
   }
+
+  const token = auth.split(" ")[1]; // ✅ Extract the token part
+
   try {
-    const decoded = jwt.verify(auth, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;
     next();
   } catch (err) {
